@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAVNPRO Blueprint</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg: #ffffff;
+            --text: #1a1a1a;
+            --text-secondary: #666666;
+            --border: #e5e5e5;
+            --accent: #dc2626;
+            --subtle: #f9f9f9;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            --font-mono: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+        }
+        
+        body {
+            font-family: var(--font-sans);
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+        
+        header {
+            margin-bottom: 80px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 40px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 20px;
+        }
+        
+        .logo-accent {
+            color: var(--accent);
+        }
+        
+        .tagline {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        nav {
+            display: flex;
+            gap: 32px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+        
+        nav a:hover {
+            color: var(--text);
+        }
+        
+        nav a.active {
+            color: var(--accent);
+        }
+        
+        section {
+            margin-bottom: 80px;
+            display: none;
+        }
+        
+        section.active {
+            display: block;
+        }
+        
+        h1 {
+            font-size: 32px;
+            margin-bottom: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        h2 {
+            font-size: 24px;
+            margin: 48px 0 24px 0;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        
+        h3 {
+            font-size: 18px;
+            margin: 32px 0 16px 0;
+            font-weight: 600;
+        }
+        
+        h2:first-child {
+            margin-top: 0;
+        }
+        
+        p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .highlight {
+            background: var(--subtle);
+            border-left: 3px solid var(--accent);
+            padding: 16px 20px;
+            margin: 24px 0;
+            border-radius: 2px;
+        }
+        
+        .highlight strong {
+            color: var(--text);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            font-size: 14px;
+        }
+        
+        th {
+            background: var(--subtle);
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+        
+        code {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            background: var(--subtle);
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: var(--accent);
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 24px 0;
+        }
+        
+        .card {
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            background: var(--subtle);
+        }
+        
+        .card h4 {
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .card p {
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 2px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status.planned {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status.in-progress {
+            background: #bfdbfe;
+            color: #1e40af;
+        }
+        
+        .status.done {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .tbd {
+            background: #fef3c7;
+            padding: 12px 16px;
+            border-left: 3px solid #f59e0b;
+            border-radius: 2px;
+            margin: 16px 0;
+            font-size: 14px;
+            color: #92400e;
+        }
+        
+        footer {
+            border-top: 1px solid var(--border);
+            padding-top: 40px;
+            margin-top: 80px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 24px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            h2 {
+                font-size: 20px;
+            }
+            
+            nav {
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">RAVN<span class="logo-accent">PRO</span></div>
+            <div class="tagline">Real-Time Automation Variable Network</div>
+            <div class="subtitle">Automotive Operations ERP + AI Business Intelligence Platform</div>
+            <nav id="nav">
+                <a href="#" class="nav-link active" data-section="overview">Overview</a>
+                <a href="#" class="nav-link" data-section="product">Product</a>
+                <a href="#" class="nav-link" data-section="market">Market</a>
+                <a href="#" class="nav-link" data-section="team">Team</a>
+                <a href="#" class="nav-link" data-section="roadmap">Roadmap</a>
+                <a href="#" class="nav-link" data-section="financials">Financials</a>
+            </nav>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="active">
+            <h1>Executive Overview</h1>
+            
+            <p><strong>RAVNPRO</strong> is an ERP and business intelligence platform being developed for tire shops, automotive service businesses, and retail tire operations.</p>
+            
+            <p>The original use case is <strong>Los Reyes Tire Shop 2 Inc.</strong>, but the broader opportunity is a scalable SaaS product for independent tire shops and automotive retailers that currently rely on fragmented systems: Clover POS, spreadsheets, paper invoices, QuickBooks, and handwritten notes.</p>
+            
+            <h2>Core Thesis</h2>
+            <p>Independent tire shops already generate significant revenue ($1M-$5M+), but their operational data is fragmented across disconnected systems. RAVNPRO unifies quotes, invoices, inventory, POS transactions, expenses, and accounting into one intelligent operating system.</p>
+            
+            <p>This solves a real, underserved market: these shops need professional workflows and financial visibility, but generic enterprise tools are too complex and too expensive.</p>
+            
+            <h2>What RAVNPRO Unifies</h2>
+            <ul>
+                <li>Point-of-sale activity (Clover import + reconciliation)</li>
+                <li>Tire inventory and warehouse management</li>
+                <li>Customer quotes and comparisons</li>
+                <li>Professional invoices</li>
+                <li>Purchase orders and vendor management</li>
+                <li>Expense tracking and categorization</li>
+                <li>Financial reconciliation and journal entries</li>
+                <li>Real-time owner dashboards</li>
+                <li>Role-based access and permissions</li>
+                <li>AI-assisted business intelligence (future)</li>
+            </ul>
+            
+            <h2>Strategic Value</h2>
+            <div class="highlight">
+                <strong>RAVNPRO is the missing operating system for independent tire shops.</strong> It connects front-counter sales to back-office accounting, giving owners real-time visibility, reducing manual bookkeeping, and creating a foundation for intelligent operations.
+            </div>
+            
+            <h2>Initial Testbed</h2>
+            <p><strong>Los Reyes Tire Shop 2 Inc.</strong> ($2M annual revenue) is the proof-of-concept. Once internal MVP is validated, RAVNPRO can be packaged and scaled to other established shops in Greg's network.</p>
+            
+            <h2>Path to Revenue</h2>
+            <ol>
+                <li>Build and validate internal MVP with Los Reyes</li>
+                <li>Prove operational and financial benefits</li>
+                <li>Expand to adjacent shops in existing network</li>
+                <li>Package as SaaS product with standard pricing</li>
+                <li>Scale to broader tire shop market</li>
+            </ol>
+        </section>
+
+        <!-- PRODUCT -->
+        <section id="product">
+            <h1>Product Vision & Strategy</h1>
+            
+            <h2>Brand Identity</h2>
+            <p><strong>Name:</strong> RAVNPRO (Real-Time Automation Variable Network)</p>
+            <p>The name intentionally avoids "tire-specific" terminology, allowing expansion beyond automotive into other business operations later.</p>
+            
+            <h3>Brand Positioning</h3>
+            <p>RAVNPRO should feel premium, technical, and serious — comparable to brands like Stripe, Apple, and top automotive manufacturers. It is not a generic CRUD tool; it is enterprise-grade operational software.</p>
+            
+            <h2>Core Problem We're Solving</h2>
+            <ul>
+                <li><strong>Operational:</strong> Shop owners lack real-time visibility into sales, inventory, and operational metrics</li>
+                <li><strong>Financial:</strong> Clover transactions don't match invoices; expenses are scattered; bookkeeping is manual and error-prone</li>
+                <li><strong>Customer-Facing:</strong> Quotes and invoices look generic or unprofessional</li>
+                <li><strong>Owner-Level:</strong> No unified dashboard; owner must be everywhere; decisions are made from memory, not data</li>
+            </ul>
+            
+            <h2>MVP Scope (Phase 1)</h2>
+            <p><span class="status in-progress">In Progress</span></p>
+            
+            <h3>Core Modules</h3>
+            <table>
+                <tr>
+                    <th>Module</th>
+                    <th>Purpose</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td><strong>Dashboard</strong></td>
+                    <td>Activity feed, daily metrics, role-based attention items</td>
+                    <td><span class="status in-progress">In Progress</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Customers</strong></td>
+                    <td>Customer directory, contact info, purchase history</td>
+                    <td><span class="status in-progress">In Progress</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Quotes</strong></td>
+                    <td>Fast quote creation, tire comparison, customer-facing professional output</td>
+                    <td><span class="status in-progress">In Progress</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Invoices / New Sale</strong></td>
+                    <td>Fast POS workflow, invoice generation, print/email/export</td>
+                    <td><span class="status in-progress">In Progress</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Inventory</strong></td>
+                    <td>Tire search, stock levels, cost tracking, vendor associations</td>
+                    <td><span class="status in-progress">In Progress</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Clover Import</strong></td>
+                    <td>CSV import, raw data preservation, transaction staging</td>
+                    <td><span class="status in-progress">In Progress</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Transactions</strong></td>
+                    <td>Transaction review, matching, reconciliation workflow</td>
+                    <td><span class="status in-progress">In Progress</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Expenses</strong></td>
+                    <td>Expense tracking, monthly/quarterly views, categorization</td>
+                    <td><span class="status in-progress">In Progress</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Employees / Permissions</strong></td>
+                    <td>User roles, access control, role-based dashboards</td>
+                    <td><span class="status planned">Planned</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Reports</strong></td>
+                    <td>Daily, weekly, monthly reports; sales tax support</td>
+                    <td><span class="status planned">Planned</span></td>
+                </tr>
+            </table>
+            
+            <h2>Technical Architecture</h2>
+            
+            <h3>Stack</h3>
+            <ul>
+                <li><strong>Backend:</strong> Ruby on Rails, PostgreSQL, Devise (auth), Pundit (authorization)</li>
+                <li><strong>Frontend:</strong> React/Tailwind, shadcn-style component discipline</li>
+                <li><strong>Data Integrity:</strong> PaperTrail (audit logs), Postgres triggers (constraints), immutable raw imports</li>
+                <li><strong>Background Jobs:</strong> Sidekiq (import processing, reconciliation, reports)</li>
+                <li><strong>Future Integrations:</strong> Clover API, QuickBooks, Stripe, Zelle, tax reporting systems</li>
+            </ul>
+            
+            <h3>Data Architecture (Layered)</h3>
+            <ol>
+                <li><strong>Raw Data Layer:</strong> Immutable source records (Clover imports, API payloads)</li>
+                <li><strong>Staging Layer:</strong> Normalized, reviewed, deduplicated records</li>
+                <li><strong>Operational Layer:</strong> Customers, quotes, sales, invoices, inventory, expenses</li>
+                <li><strong>Reconciliation Layer:</strong> Matching rules, unmatched exceptions, audit approvals</li>
+                <li><strong>Accounting Layer:</strong> Journal entries, GL postings, tax reports, audit-ready financials</li>
+                <li><strong>Intelligence Layer:</strong> Dashboards, reports, AI insights (future)</li>
+            </ol>
+            
+            <h2>Design Philosophy</h2>
+            <p>RAVNPRO must feel professional, fast, and premium. No fluff, no filler charts, no oversized components.</p>
+            <ul>
+                <li>Clean white/gray base with red accents for "PRO" branding</li>
+                <li>Apple/Stripe-grade UI quality</li>
+                <li>Fast workflows (quotes and sales in seconds, not minutes)</li>
+                <li>Data-dense dashboards without overwhelming users</li>
+                <li>Role-based views (low-level users see only what they need)</li>
+            </ul>
+            
+            <h2>Key Differentiators</h2>
+            <ul>
+                <li><strong>Tire-Shop-Specific Workflow:</strong> Built from inside a real operating tire business, not from a distance</li>
+                <li><strong>Operational + Financial Bridge:</strong> Connects front-counter sales to accounting, solving the Clover-to-GL gap</li>
+                <li><strong>Professional Customer Artifacts:</strong> Quotes and invoices customers trust</li>
+                <li><strong>Multi-Entity Ready:</strong> Built from day one for multiple shops and locations</li>
+                <li><strong>AI Foundation:</strong> Clean data architecture enables intelligent operations later</li>
+            </ul>
+        </section>
+
+        <!-- MARKET -->
+        <section id="market">
+            <h1>Market Opportunity</h1>
+            
+            <h2>Primary Market</h2>
+            <p><strong>Independent tire shops in the United States.</strong></p>
+            <p>There are approximately 12,000-15,000 independent tire retailers in the US. Most are owner-operated, generate $1M-$5M+ annual revenue, and operate with fragmented systems.</p>
+            
+            <h2>Ideal Early Customer Profile</h2>
+            <ul>
+                <li>Uses Clover or similar POS system</li>
+                <li>Has messy or spreadsheet-based inventory management</li>
+                <li>Tracks invoices inconsistently</li>
+                <li>Needs better quotes for customer trust</li>
+                <li>Struggles with bookkeeping and reconciliation</li>
+                <li>Wants better reporting and visibility</li>
+                <li>Is owner-operated (pain is felt directly)</li>
+                <li>Has 3-30 employees</li>
+                <li>May have 1-3 locations</li>
+            </ul>
+            
+            <h2>Adjacent Markets</h2>
+            <ul>
+                <li>Auto repair shops</li>
+                <li>Wheel and tire specialty shops</li>
+                <li>Used tire retailers</li>
+                <li>Wholesale tire warehouses</li>
+                <li>Fleet service providers</li>
+                <li>Mobile tire service businesses</li>
+                <li>Automotive service chains</li>
+            </ul>
+            
+            <h2>Why This Market is Underserved</h2>
+            <ul>
+                <li><strong>Too complex for free tools:</strong> Spreadsheets don't scale; QuickBooks doesn't understand tire workflows</li>
+                <li><strong>Too small for enterprise software:</strong> SAP, NetSuite, etc. are overkill and expensive</li>
+                <li><strong>Generic POS tools miss the gap:</strong> Clover handles sales, but doesn't touch inventory, quotes, or reconciliation</li>
+                <li><strong>No vertical solution exists:</strong> No software is purpose-built for tire shop operations</li>
+            </ul>
+            
+            <h2>Total Addressable Market (TAM)</h2>
+            <div class="highlight">
+                <strong>Conservative estimate:</strong> If 10,000 tire shops pay $300-500/month for RAVNPRO, that's $36M-$60M annual recurring revenue opportunity.
+            </div>
+            
+            <h2>Competitive Advantage</h2>
+            <ol>
+                <li><strong>Real-world validation:</strong> Built from inside Los Reyes, a $2M tire shop. Not theoretical.</li>
+                <li><strong>Founder expertise:</strong> Greg operates tire retail; understands the pain deeply.</li>
+                <li><strong>Existing relationships:</strong> Network of established shops ready to adopt.</li>
+                <li><strong>Product clarity:</strong> Clear scope from day one; no feature creep.</li>
+                <li><strong>Data-first architecture:</strong> Reconciliation and financial accuracy are core, not afterthoughts.</li>
+            </ol>
+        </section>
+
+        <!-- TEAM -->
+        <section id="team">
+            <h1>Team & Organization</h1>
+            
+            <h2>Core Team</h2>
+            
+            <h3>Greg Anthony Rovelo — Founder, Product & Operations</h3>
+            <ul>
+                <li>Product vision and strategy</li>
+                <li>Operating relationships with tire shops</li>
+                <li>Real-world workflow design</li>
+                <li>Creative direction and brand</li>
+                <li>Customer and investor relationships</li>
+                <li>Internal systems coordination</li>
+            </ul>
+            
+            <h3>Rafa — Engineering & Technical Architecture</h3>
+            <ul>
+                <li>Backend development (Rails)</li>
+                <li>Database design and data integrity</li>
+                <li>DevOps and infrastructure</li>
+                <li>Technical feasibility review</li>
+                <li>Implementation of design specifications</li>
+            </ul>
+            
+            <h3>Kristina Mae (Baching) — Operations & Execution</h3>
+            <ul>
+                <li>Project management and timeline discipline</li>
+                <li>QA checklists and process enforcement</li>
+                <li>Data cleanup and validation workflows</li>
+                <li>Reconciliation review flows</li>
+                <li>Documentation and SOP development</li>
+            </ul>
+            
+            <h2>Equity & Governance</h2>
+            
+            <div class="tbd">
+                <strong>⚠️ TBD:</strong> Formal equity structure, decision-making framework, and governance model to be finalized with team and potential investor(s).
+            </div>
+            
+            <h3>Questions to Resolve</h3>
+            <ul>
+                <li>Who owns what percentage and why?</li>
+                <li>How are decisions made (unanimous, founder-led, board)?</li>
+                <li>What are compensation structures (salary, equity vesting, draws)?</li>
+                <li>What happens if someone leaves?</li>
+                <li>If Rafa's sister invests, what is her role (capital only, advisory, board seat)?</li>
+            </ul>
+            
+            <h2>Organizational Principles</h2>
+            <ul>
+                <li>Role-based expertise: Greg owns product/market, Rafa owns technical, Kristina owns operations</li>
+                <li>Clear decision authority to avoid slow consensus-building</li>
+                <li>Weekly sync on project status, blockers, and decisions</li>
+                <li>Transparent communication with investors</li>
+            </ul>
+        </section>
+
+        <!-- ROADMAP -->
+        <section id="roadmap">
+            <h1>Product Roadmap</h1>
+            
+            <h2>Phase 1: Internal Operating MVP</h2>
+            <p><span class="status in-progress">In Progress</span> | <strong>Target: Q2 2026</strong></p>
+            
+            <p><strong>Goal:</strong> Make RAVNPRO useful for Los Reyes daily operations.</p>
+            
+            <h3>Features</h3>
+            <ul>
+                <li>User login with role-based access</li>
+                <li>Customer directory and lookup</li>
+                <li>Professional quote builder with tire comparison</li>
+                <li>Fast invoice / new sale workflow</li>
+                <li>Tire inventory search and management</li>
+                <li>Owner dashboard with activity feed and daily metrics</li>
+                <li>Clover CSV import with staging</li>
+                <li>Basic transaction review interface</li>
+                <li>Expense tracking (list, monthly, quarterly views)</li>
+            </ul>
+            
+            <h3>Success Metrics</h3>
+            <ul>
+                <li>Staff can create quotes and invoices daily</li>
+                <li>Inventory is searchable and accurate</li>
+                <li>Clover data can be imported and reviewed</li>
+                <li>Owner has real-time visibility into daily activity</li>
+                <li>Expenses are tracked more cleanly than before</li>
+            </ul>
+            
+            <h2>Phase 2: Reconciliation & Financial Backbone</h2>
+            <p><span class="status planned">Planned</span> | <strong>Target: Q3 2026</strong></p>
+            
+            <p><strong>Goal:</strong> Connect operational activity to accounting; enable clean financial reporting.</p>
+            
+            <h3>Features</h3>
+            <ul>
+                <li>Transaction matching rules and workflows</li>
+                <li>Unmatched transaction queue and review</li>
+                <li>Reconciliation approval workflow</li>
+                <li>Journal entry generation from approved reconciliation</li>
+                <li>COGS calculation and inventory valuation</li>
+                <li>Expense categorization with AI suggestions</li>
+                <li>Monthly and quarterly financial reports</li>
+                <li>Sales tax reporting (CA CDTFA)</li>
+                <li>Audit logs and financial trail</li>
+            </ul>
+            
+            <h3>Success Metrics</h3>
+            <ul>
+                <li>Clover transactions can be matched to invoices with high confidence</li>
+                <li>Monthly reports are accurate and useful</li>
+                <li>Accountant has clean data to work with</li>
+                <li>Tax filing becomes easier</li>
+                <li>Owner understands true profitability</li>
+            </ul>
+            
+            <h2>Phase 3: Inventory & Wholesale Expansion</h2>
+            <p><span class="status planned">Planned</span> | <strong>Target: Q4 2026</strong></p>
+            
+            <p><strong>Goal:</strong> Expand inventory management; enable wholesale customer portal.</p>
+            
+            <h3>Features</h3>
+            <ul>
+                <li>Warehouse inventory management</li>
+                <li>Vendor catalogs and pricing</li>
+                <li>Purchase order workflows with receiving</li>
+                <li>Wholesale customer portal (search, order, pricing)</li>
+                <li>Customer-specific pricing rules</li>
+                <li>Low stock alerts and reorder recommendations</li>
+                <li>Tire rotation and maintenance reminders</li>
+                <li>MOMO Tires reporting and integration</li>
+            </ul>
+            
+            <h3>Success Metrics</h3>
+            <ul>
+                <li>Inventory movement is tracked accurately</li>
+                <li>Wholesale customers can self-serve</li>
+                <li>Purchasing decisions improve with better visibility</li>
+                <li>Less lost sales due to stock-out surprises</li>
+            </ul>
+            
+            <h2>Phase 4: AI Business Intelligence</h2>
+            <p><span class="status planned">Planned</span> | <strong>Target: 2027</strong></p>
+            
+            <p><strong>Goal:</strong> Turn RAVNPRO from ERP into intelligent operating system.</p>
+            
+            <h3>Features</h3>
+            <ul>
+                <li>Daily owner brief (revenue, reconciliation status, alerts)</li>
+                <li>Natural language reporting ("How much did we sell in tires this week?")</li>
+                <li>Reconciliation assistant (flags unmatched, duplicates, anomalies)</li>
+                <li>Inventory reorder intelligence</li>
+                <li>Quote follow-up suggestions</li>
+                <li>Sales trend analysis</li>
+                <li>Employee performance insights</li>
+            </ul>
+            
+            <h2>Phase 5: Commercial SaaS Product</h2>
+            <p><span class="status planned">Planned</span> | <strong>Target: 2027</strong></p>
+            
+            <p><strong>Goal:</strong> Package RAVNPRO for other shops.</p>
+            
+            <h3>Features</h3>
+            <ul>
+                <li>Multi-tenant architecture</li>
+                <li>Onboarding flows and setup wizard</li>
+                <li>Subscription billing and self-service</li>
+                <li>Location and entity management</li>
+                <li>API integrations (Clover, QuickBooks, etc.)</li>
+                <li>Public documentation and support</li>
+                <li>Demo environment for prospects</li>
+            </ul>
+        </section>
+
+        <!-- FINANCIALS -->
+        <section id="financials">
+            <h1>Financial Model & Business Model</h1>
+            
+            <h2>Revenue Streams (SaaS)</h2>
+            
+            <h3>Monthly Subscription Pricing</h3>
+            
+            <table>
+                <tr>
+                    <th>Tier</th>
+                    <th>Monthly Price</th>
+                    <th>Target Customers</th>
+                </tr>
+                <tr>
+                    <td><strong>Starter</strong></td>
+                    <td>$299</td>
+                    <td>Small shops (1 location, basic features)</td>
+                </tr>
+                <tr>
+                    <td><strong>Pro</strong></td>
+                    <td>$599</td>
+                    <td>Growing shops (advanced reconciliation, reports, wholesale)</td>
+                </tr>
+                <tr>
+                    <td><strong>Enterprise</strong></td>
+                    <td>Custom</td>
+                    <td>Multi-location, custom integrations, dedicated support</td>
+                </tr>
+            </table>
+            
+            <h3>Additional Revenue</h3>
+            <ul>
+                <li><strong>Implementation fee:</strong> $500-2,000 (data migration, setup, training)</li>
+                <li><strong>Onboarding service:</strong> $1,000-5,000 (bookkeeper hours, inventory cleanup)</li>
+                <li><strong>Custom development:</strong> Hourly or project-based for unique integrations</li>
+                <li><strong>Managed reconciliation service:</strong> $300-500/month (outsourced cleanup)</li>
+            </ul>
+            
+            <h2>Customer Acquisition Strategy</h2>
+            
+            <h3>Phase 1-2 (Internal MVP): Direct Relationships</h3>
+            <ul>
+                <li>Validate with Los Reyes as first customer</li>
+                <li>Expand to shops in Greg's existing network (MOMO partnership, related businesses)</li>
+                <li>Hand-pick early adopters who benefit most and can provide feedback</li>
+                <li>Build case studies from successful implementations</li>
+            </ul>
+            
+            <h3>Phase 3+ (Scaling): Market-Based Growth</h3>
+            <ul>
+                <li>Content marketing (tire industry blogs, ecommerce case studies)</li>
+                <li>Trade show presence (SEMA, tire industry conferences)</li>
+                <li>Partner with POS providers (Clover, Square for Retail)</li>
+                <li>Referral program for shop owners who recommend RAVNPRO</li>
+                <li>Direct sales to regional shop networks</li>
+            </ul>
+            
+            <h2>Capital Requirements</h2>
+            
+            <div class="tbd">
+                <strong>⚠️ TBD:</strong> Specific capital needs and allocation to be finalized with team and potential investor(s).
+            </div>
+            
+            <h3>Anticipated Needs (Rough Estimate)</h3>
+            <ul>
+                <li><strong>Development & Engineering:</strong> Rafa's time, additional contractor support</li>
+                <li><strong>Product & Operations:</strong> Greg's time, operations infrastructure</li>
+                <li><strong>Infrastructure:</strong> Hosting, databases, APIs, monitoring ($200-500/month)</li>
+                <li><strong>Onboarding & Support:</strong> Customer success ops, documentation</li>
+                <li><strong>Marketing & Sales:</strong> Website, case studies, trade shows, sales outreach</li>
+            </ul>
+            
+            <p>Potential investor capital could accelerate hiring, marketing, and go-to-market timeline.</p>
+            
+            <h2>Path to Profitability</h2>
+            
+            <h3>Conservative Scenario</h3>
+            <ul>
+                <li><strong>Year 1:</strong> 5-10 customers at avg. $400/month = $24K-48K ARR</li>
+                <li><strong>Year 2:</strong> 20-30 customers at avg. $450/month = $108K-162K ARR</li>
+                <li><strong>Year 3:</strong> 50-75 customers at avg. $500/month = $300K-450K ARR</li>
+            </ul>
+            
+            <p>With lean team structure, profitability could be reached by Year 2.</p>
+            
+            <h3>Growth Scenario (With Investment)</h3>
+            <ul>
+                <li><strong>Year 1:</strong> 15-20 customers = $72K-96K ARR</li>
+                <li><strong>Year 2:</strong> 50-75 customers = $300K-450K ARR</li>
+                <li><strong>Year 3:</strong> 150-200 customers = $900K-1.2M ARR</li>
+            </ul>
+            
+            <h2>Unit Economics</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h4>Average Revenue Per Customer</h4>
+                    <p><strong>$400-500/month</strong> (blended across tiers)</p>
+                </div>
+                <div class="card">
+                    <h4>Customer Acquisition Cost (CAC)</h4>
+                    <p><strong>$500-2,000</strong> (direct relationships + content)</p>
+                </div>
+                <div class="card">
+                    <h4>Lifetime Value (LTV)</h4>
+                    <p><strong>$20K-30K+</strong> (assuming 3-5 year retention)</p>
+                </div>
+                <div class="card">
+                    <h4>Gross Margin</h4>
+                    <p><strong>80-90%</strong> (SaaS model, lean ops)</p>
+                </div>
+            </div>
+            
+            <h2>Investment Use of Funds</h2>
+            
+            <div class="tbd">
+                <strong>⚠️ TBD:</strong> If Rafa's sister or other investor participates, specific use of funds and allocation to be discussed.
+            </div>
+            
+            <h3>Possible Allocation (Example)</h3>
+            <ul>
+                <li><strong>30%:</strong> Engineering (additional developer, contractor support)</li>
+                <li><strong>20%:</strong> Operations & Customer Success (onboarding, support infrastructure)</li>
+                <li><strong>20%:</strong> Product & Design (UI refinement, UX research)</li>
+                <li><strong>20%:</strong> Go-to-Market (marketing, sales, case studies, events)</li>
+                <li><strong>10%:</strong> Infrastructure & Tools (hosting, monitoring, legal, accounting)</li>
+            </ul>
+            
+            <h2>Exit & Long-Term Vision</h2>
+            
+            <p>RAVNPRO is built as a sustainable, profitable SaaS business. Possible outcomes:</p>
+            
+            <ul>
+                <li><strong>Bootstrapped profitability:</strong> Reach $500K+ ARR and operate independently</li>
+                <li><strong>Acquisition:</strong> By automotive retail software companies, POS providers, or accounting software platforms</li>
+                <li><strong>Strategic partnership:</strong> Clover, QuickBooks, or major tire brands</li>
+                <li><strong>Growth capital:</strong> Series A if high growth warrants expansion</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>RAVNPRO Blueprint | Confidential | Built for Dark Matter Systems</p>
+            <p style="margin-top: 8px; font-size: 12px;">Last updated: April 23, 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = link.dataset.section;
+                
+                // Update active nav
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Update active section
+                sections.forEach(s => s.classList.remove('active'));
+                document.getElementById(target).classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+    </script>
+</body>
+</html>
